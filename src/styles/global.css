@@ -33,3 +33,15 @@
 .detail-footer>a{font-size:10px;text-decoration:underline;text-underline-offset:3px}
 .product h3 a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.detail-shell{padding:0 18px 35px}.detail-layout{grid-template-columns:1fr;gap:25px;padding:10px 0 40px}.detail-visual{min-height:300px}.detail-visual .art-shape{font-size:145px}.detail-copy h1{font-size:35px}.detail-footer{align-items:flex-start;flex-wrap:wrap}.detail-footer p{min-width:calc(100% - 70px)}.detail-footer>a{margin-left:62px}}
+
+/* Phase 3: persistent saved-items experience */
+.saved-header{border:1px solid #d8d2c9;border-radius:30px;padding:8px 12px;background:transparent;font-size:10px}
+.saved-header b{display:inline-grid;place-items:center;margin-left:6px;min-width:18px;height:18px;padding:0 4px;border-radius:50%;background:#eee8df;font-size:9px}
+.saved-header.active,.saved-filter.active{background:#292824;color:#fff;border-color:#292824}
+.saved-toolbar{display:flex;justify-content:flex-end;margin-top:12px}
+.saved-filter{border:1px solid #d8d2c9;border-radius:30px;background:transparent;padding:7px 12px;font-size:9px;color:#77736c}
+.saved-filter span{margin-left:8px;font-weight:700}
+.product{position:relative}
+.save-product{position:absolute;right:11px;top:11px;z-index:2;width:32px;height:32px;border:1px solid #d8d2c9;border-radius:50%;background:#fffaf0eF;font-size:17px;line-height:1;color:#514b43}
+.save-product.saved{background:#292824;color:white;border-color:#292824}
+@media(max-width:650px){.header-tools{gap:8px}.saved-header{padding:7px 9px;font-size:9px}.saved-toolbar{margin-top:9px}.save-product{right:8px;top:8px;width:29px;height:29px}}
