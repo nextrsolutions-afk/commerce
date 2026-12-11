@@ -1,9 +1,9 @@
 # NEXTR Commerce — Interactive Cat E-commerce
 
 Repository: https://github.com/nextrsolutions-afk/commerce  
-Status: Phase 2 source checks and Cloudflare-targeted build verified; live preview awaits Cloudflare credentials.  
-Last verified CI commit: `5be2548bc0589916dfaafbbb618fb124b3149f18`  
-Verified CI: https://github.com/nextrsolutions-afk/commerce/actions/runs/48723722653  
+Status: Phase 3 saved-items feature verified; live preview awaits Cloudflare credentials.  
+Last verified CI commit: `b459a60349f204bd00dfe301b820efcae527b98b`  
+Verified CI: https://github.com/nextrsolutions-afk/commerce/actions/runs/48724741155  
 Deployment target: Cloudflare Workers Preview
 
 ## Project goal
@@ -14,6 +14,7 @@ Build a responsive commerce platform with an optional interactive cat shopping g
 - Search, category filtering and sorting.
 - Product detail routes.
 - Browser-local demo bag with quantity controls and illustrative subtotal.
+- Saved-items list with save/unsave controls on product cards and product detail pages; saved-only filtering and browser-local persistence.
 - Non-submitting order review; no real order or payment is created.
 - Cat-guide interface preview; no 3D model or live AI provider is connected.
 - Metadata, visible keyboard focus and reduced-motion support.
@@ -44,7 +45,7 @@ npx @vinext/cloudflare previews deploy --preview-name commerce-main
 A successful CI build alone is not a deployment. The preview is considered deployed only after the Cloudflare step returns a preview URL. See [Cloudflare preview setup](docs/CLOUDFLARE-PREVIEW.md).
 
 ## Important limitations
-All catalogue items, ratings and prices are synthetic sample data. Currency is illustrative. Market, suppliers, shipping, tax, returns, warranty and payment provider remain unconfirmed. There is no production database, real inventory, customer authentication, checkout, payment processing, or order workflow. The cat is not a finished 3D character and is not connected to a live AI service. Keep real purchases disabled until the business requirements and authorized adult operator are in place.
+All catalogue items, ratings and prices are synthetic sample data. Currency is illustrative. Market, suppliers, shipping, tax, returns, warranty and payment provider remain unconfirmed. There is no production database, real inventory, customer authentication, checkout, payment processing, or order workflow. The cat is not a finished 3D character and is not connected to a live AI service. Saved items are stored only in the current browser and are not synced across accounts or devices. Keep real purchases disabled until the business requirements and authorized adult operator are in place.
 
 ## Project records
 Dropbox workspace: `/NEXTR-Commerce/`
