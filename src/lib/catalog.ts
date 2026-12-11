@@ -8,6 +8,6 @@ export function filterProducts(items:Product[],query:string,category:string,sort
 export function getProductBySlug(items:Product[],slug:string):Product|undefined {
  return items.find((product)=>product.slug===slug);
 }
-export function calculateDemoSubtotal(lines:Array<{product:Product;quantity:number}>):number {
+export function normalizeCartQuantity(value:number):number {\n return Number.isFinite(value)?Math.min(99,Math.max(1,Math.floor(value))):1;\n}\nexport function calculateDemoSubtotal(lines:Array<{product:Product;quantity:number}>):number {
  return lines.reduce((sum,line)=>sum+line.product.price*(Number.isFinite(line.quantity)?Math.max(0,Math.floor(line.quantity)):0),0);
 }
