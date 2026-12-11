@@ -1,7 +1,7 @@
 # Commerce — Interactive Cat E-commerce
 
 **Repository:** nextrsolutions-afk/commerce  
-**Status:** Repository foundation and architecture documentation committed — application implementation is pending blueprint alignment  
+**Status:** Requirements baseline recovered from prior project-planning conversation; implementation foundation pending  
 **Last updated:** 2026-12-11  
 **Deployment target:** Cloudflare
 
@@ -63,7 +63,7 @@ These are planning choices, not proof that services have been provisioned or tha
 
 ## Pending decisions and source material
 
-- Owner will provide the previously downloaded master blueprint/source files. Until received, this README is the initial repository baseline, not a replacement for the full blueprint.
+- Recovered project requirements are recorded in `docs/MASTER_BLUEPRINT.md` (v1.2 baseline, reconstructed from the prior ChatGPT planning conversation dated 11 December 2026).
 - Initial target market/country is not confirmed. This affects currency, payments, tax, shipping and legal requirements.
 - Store name/domain, language(s), currency, actual suppliers/catalogue, product data, prices and stock are not confirmed.
 - Shipping regions, carrier, fees, returns/refunds/warranty terms and support details are not confirmed.
@@ -78,15 +78,16 @@ Do not invent these details. Ask for or verify them before implementation depend
 - `.gitignore`: excludes dependencies, build output, local environment files, keys, logs and test artifacts.
 - `docs/ARCHITECTURE.md`: records system boundaries, proposed stack, security/domain rules, accessibility/performance guardrails and decisions that must not be guessed.
 - `docs/DELIVERY-PLAN.md`: defines staged implementation and evidence required to call each stage complete.
+- `docs/MASTER_BLUEPRINT.md`: recovered v1.2 requirements baseline covering storefront, commerce, 3D cat, grounded AI, Cloudflare architecture, security, SEO/GEO/AEO, accessibility, testing and delivery.
 
 ## Current verification record
 
 - Repository access verified: public repository `nextrsolutions-afk/commerce`, default branch `main`, with push/admin permissions.
 - Initial repository tree contained only this README.
-- The three foundation files above were committed successfully.
+- The foundation files and recovered master blueprint are committed.
 - No application code, database, payment provider or Cloudflare deployment has been created yet.
 - No build/test result is claimed: there is not yet an application package to build or test.
-- The master blueprint and related source files are still required to reconcile exact scope before framework and feature implementation.
+- The original v1.2 PDF was not found in connected Dropbox search. The repository contains the recovered requirements baseline from prior ChatGPT conversation context; it is not a byte-for-byte copy of the PDF.
 
 ## Next exact task
 
