@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "deploy:cloudflare": "vinext-cloudflare deploy",
-    "start": "vinext start"
+    "start": "vinext start",
+    "deploy:cloudflare:verified": "npm run typecheck && npm test && npm audit --audit-level=low && npm run deploy:cloudflare"
   },
   "dependencies": {
     "react": "19.3.1",
