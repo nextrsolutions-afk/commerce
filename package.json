@@ -14,19 +14,23 @@
     "test": "tsx --test tests/catalog.test.ts"
   },
   "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "vinext": "latest",
-    "react-server-dom-webpack": "^19.3.1"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "19.3.1",
+    "vinext": "1.4.8"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "latest",
-    "@types/node": "^22.15.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "tsx": "^4.20.6",
-    "typescript": "^5.9.3",
-    "vite": "^8.0.0",
-    "@vitejs/plugin-rsc": "^0.5.37"
+    "@cloudflare/vite-plugin": "2.0.3",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-rsc": "0.5.41",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  },
+  "packageManager": "npm@10.9.9",
+  "overrides": {
+    "fflate": "0.7.5"
   }
 }
