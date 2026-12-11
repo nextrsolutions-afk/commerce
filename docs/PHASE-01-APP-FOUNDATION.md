@@ -1,49 +1,35 @@
 # Phase 1 — Application Foundation
 
 Date: 2026-12-11  
-Status: IMPLEMENTED — CI VERIFIED  
+Status: IMPLEMENTED — CURRENT SOURCE AND CI VERIFIED  
 Repository: https://github.com/nextrsolutions-afk/commerce  
-Verified CI: https://github.com/nextrsolutions-afk/commerce/actions/runs/48721392200
+Latest verification: https://github.com/nextrsolutions-afk/commerce/actions/runs/48723722653
 
 ## Implemented
-- App Router-compatible React application using vinext 1.4.8 and Vite 8.4.2.
-- Cloudflare Vite plugin configured for initial Workers compatibility testing.
+- vinext Pages Router React application using React 19 and Vite 8.
+- Cloudflare Vite plugin v2 and typed Cloudflare Worker configuration.
 - Responsive storefront with search, category filters and sorting.
 - Six synthetic sample products with clearly labelled preview prices and ratings.
 - Demo bag with quantity controls and illustrative subtotal.
 - Non-submitting demo order review; no real order or payment is created.
-- Optional cat-guide UI preview; no 3D model or live AI service is claimed.
+- Optional cat-guide UI preview; no 3D model or live AI service is connected.
+- Product detail routes for sample catalogue items.
+- Browser-local demo bag persistence using validated product IDs and quantities.
 - Metadata, visible keyboard focus and reduced-motion support.
 - Catalogue helper tests.
-- Pinned direct dependencies and committed npm package lock.
-- CI uses npm ci, typecheck, unit tests, production build and dependency audit.
+- Dependency lockfile refreshed and validated using npm ci.
+- CI runs full dependency audit, production dependency audit, TypeScript, unit tests and Cloudflare-targeted production build.
 
-## Verified CI results
-- Dependency install using npm ci: PASS.
-- TypeScript typecheck: PASS.
-- Unit tests: 4 passed, 0 failed.
-- Production bundle build: PASS.
-- npm audit install summary: 0 vulnerabilities.
+## Latest verified results
+- Lockfile refresh: PASS.
+- npm ci: PASS.
+- Full npm audit: 0 vulnerabilities.
 - Production dependency audit: 0 vulnerabilities.
+- TypeScript typecheck: PASS.
+- Unit tests: 12 passed, 0 failed.
+- Cloudflare-targeted production build: PASS.
 
-The earlier four moderate advisories were traced through vinext → @vercel/og → satori → fflate. The project now pins fflate 0.7.5, a patched release, through npm overrides. The follow-up full install audit reported zero vulnerabilities.
+## Scope limits
+This verifies source checks and a Cloudflare-targeted production build. It does not prove a deployed Worker is running. Cloudflare preview still requires CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as GitHub Actions secrets.
 
-## Build warnings
-The successful build emitted non-fatal upstream warnings about a vinext error-boundary dynamic import and Node deprecations in dependencies/tooling. They did not fail the build and remain items for later review.
-
-## Boundaries
-Products, ratings and prices are sample fixtures, not real listings or inventory. Currency is illustrative only. Checkout, accounts, payments, shipping, tax, returns, stock and fulfilment are not connected. Market and business operator remain unconfirmed. No secrets or customer data are included. The cat is a UI preview, not the licensed animated 3D character.
-
-## Cloudflare runtime status
-The production bundle built successfully in CI with the Cloudflare Vite plugin. This is not a Workers runtime preview and does not prove deployment compatibility. No Cloudflare account, database, bucket, domain or deployment was configured. vinext is currently beta, so production adoption remains conditional on a real Workers preview and further testing.
-
-## Next phase
-1. Run and inspect a Cloudflare Workers preview.
-2. Add product detail routes and structured catalogue schema.
-3. Add admin workflows and server-side data model.
-4. Select and record a commercially licensed 3D cat model before 3D integration.
-5. Only after market, supplier, adult business operator and policies are confirmed, plan real checkout and fulfilment.
-
-## References
-- https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/
-- https://www.npmjs.com/package/vinext
+Sample products and prices are not real inventory. There is no production database, customer account system, real checkout, payment, order processing, shipping or tax integration. The cat guide is a UI prototype, not a completed 3D model.
