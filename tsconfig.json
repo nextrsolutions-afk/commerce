@@ -1,4 +1,40 @@
 {
- "compilerOptions":{"target":"ES2022","lib":["dom","dom.iterable","es2022"],"strict":true,"noEmit":true,"skipLibCheck":true,"esModuleInterop":true,"module":"ESNext","moduleResolution":"Bundler","jsx":"react-jsx","resolveJsonModule":true,"isolatedModules":true,"paths":{"@/*":["./src/*"]}},
- "include":["app/**/*.ts","app/**/*.tsx","src/**/*.ts","src/**/*.tsx","tests/**/*.ts","vite.config.ts"],"exclude":["node_modules","dist",".cloudflare"]
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "es2022"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "tests/**/*.ts",
+    "vite.config.ts",
+    "cloudflare.config.ts",
+    ".cloudflare/types"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    ".cloudflare"
+  ]
 }
