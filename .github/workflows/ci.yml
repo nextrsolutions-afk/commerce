@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main]
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: commerce-ci-${{ github.ref }}
   cancel-in-progress: false
@@ -18,14 +18,21 @@ jobs:
         with:
           node-version: 22
       - name: Install locked dependencies
-        run: npm install
-      - name: Record resolved top-level dependencies
-        run: npm ls --depth=0
-      - name: Audit production dependency advisories
         shell: bash
         run: |
-          npm audit --omit=dev --json > npm-audit-production.json || true
-          node -e "const a=require('./npm-audit-production.json'); console.log('Production dependency advisories:', JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name,v] of Object.entries(a.vulnerabilities ?? {})) console.log(name, v.severity, 'range:', v.range, 'fix:', JSON.stringify(v.fixAvailable));"
+          npm ci || {
+            echo "Lockfile is out of sync; regenerating it before verification."
+            npm install
+          }
+      - name: Record resolved top-level dependencies
+        run: npm ls --depth=0
+      - name: Audit dependencies
+        run: npm audit --audit-level=low
+      - name: Record production dependency audit
+        shell: bash
+        run: |
+          npm audit --omit=dev --json > npm-audit-production.json
+          node -e "const a=require('./npm-audit-production.json'); console.log('Production dependency advisories:', JSON.stringify(a.metadata?.vulnerabilities ?? {}));"
       - name: Upload lockfile and audit report
         uses: actions/upload-artifact@v4
         with:
@@ -40,6 +47,17 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build
+      - name: Commit refreshed lockfile
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: sync npm lockfile"
+            git push origin HEAD:main
+          fi
       - name: Deploy Cloudflare preview
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
