@@ -3,18 +3,8 @@ import { useEffect,useMemo,useState } from "react";
 import { categories,products,type Product } from "../data/products";
 import { filterProducts,type SortMode } from "../lib/catalog";
 import { restoreWishlist,serializeWishlist,toggleWishlistItem } from "../lib/wishlist-storage";
-import { useDemoCart } from "./use-demo-cart";
-function CatFace(){
- const [look,setLook]=useState("center");
- const [mood,setMood]=useState("curious");
- const [purr,setPurr]=useState(false);
- function track(e:React.PointerEvent<HTMLSpanElement>){
-  const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  setLook(x<.35?"left":x>.65?"right":y<.25?"up":"center");
- }
- function react(){setMood((m)=>m==="curious"?"happy":m==="happy"?"surprised":"curious");setPurr(true);window.setTimeout(()=>setPurr(false),850);}
- return <span className={`cat-face cat-look-${look} cat-mood-${mood}${purr?" cat-purr":""}`} aria-label="Animated cat guide" role="img" onPointerMove={track} onPointerLeave={()=>setLook("center")} onClick={react}><i>⌃　⌃</i><b>•　•</b><small>⌣</small><span className="cat-tail"/></span>;
-}
+import CatGuideFace from "./cat-guide-face";
+function CatFace(){return <CatGuideFace/>;}
 const WISHLIST_KEY="nextr-commerce:wishlist:v1";
 export default function Storefront(){
  const [query,setQuery]=useState(""),[category,setCategory]=useState("All"),[sort,setSort]=useState<SortMode>("featured");
