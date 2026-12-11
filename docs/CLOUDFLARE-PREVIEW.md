@@ -1,17 +1,31 @@
 # Cloudflare Preview Deployment
 
-The repository is configured to create or update a persistent Cloudflare Worker Preview named `commerce-main` after a successful push to `main`.
+The repository is configured to create or update a persistent Cloudflare Worker Preview named `commerce-main` after a successful push to `main`, or when the workflow is manually run on `main`.
 
 ## One-time account setup
 
-A Cloudflare account owner or authorized adult account operator must configure these GitHub Actions repository secrets:
+An authorized Cloudflare account operator must configure these GitHub Actions repository secrets:
 
 - `CLOUDFLARE_API_TOKEN`: a Cloudflare API token authorized to deploy Workers for the target account. Keep it private; never commit it or paste it into chat.
 - `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID that owns the Worker.
 
-In GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add each value. The account ID is an identifier, but storing it as a secret keeps the workflow configuration simple.
+In GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add each value.
 
-The deployment step uses `npx @vinext/cloudflare previews deploy --preview-name commerce-main`. It runs only after dependency installation, type checking, tests, and the production build succeed. If the secrets are absent, CI still verifies the code and reports that preview deployment is waiting for configuration.
+## Run the preview
+
+After both secrets are saved:
+1. Open [Commerce CI](https://github.com/nextrsolutions-afk/commerce/actions/workflows/ci.yml).
+2. Select **Run workflow**, choose branch `main`, and start it.
+3. Wait for dependency installation, audits, typecheck, tests and production build.
+4. Open the `Deploy Cloudflare preview` step and copy the Preview URL printed by Cloudflare.
+
+The same workflow also attempts preview deployment after a successful push to `main`. It runs:
+
+```bash
+npx @vinext/cloudflare previews deploy --preview-name commerce-main
+```
+
+The deployment command creates a Worker Preview and prints its URL. It requires Cloudflare authentication and `cloudflare.config.ts`.
 
 ## What the preview contains
 
