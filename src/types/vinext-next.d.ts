@@ -8,8 +8,8 @@ declare module "next/app" {
 }
 
 declare module "next/head" {
-  import type { ComponentType, PropsWithChildren } from "react";
+  import type { ComponentType, ReactNode } from "react";
 
-  const Head: ComponentType<PropsWithChildren<Record<string, never>>>;
+  const Head: ComponentType<{ children?: ReactNode }>;
   export default Head;
 }
