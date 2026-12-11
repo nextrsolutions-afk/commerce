@@ -1,7 +1,7 @@
 # Commerce — Interactive Cat E-commerce
 
 **Repository:** nextrsolutions-afk/commerce  
-**Status:** Requirements baseline recovered from prior project-planning conversation; implementation foundation pending  
+**Status:** Recovered v1.2 requirements baseline stored in GitHub and Dropbox; application implementation pending  
 **Last updated:** 2026-12-11  
 **Deployment target:** Cloudflare
 
@@ -87,7 +87,7 @@ Do not invent these details. Ask for or verify them before implementation depend
 - The foundation files and recovered master blueprint are committed.
 - No application code, database, payment provider or Cloudflare deployment has been created yet.
 - No build/test result is claimed: there is not yet an application package to build or test.
-- The original v1.2 PDF was not found in connected Dropbox search. The repository contains the recovered requirements baseline from prior ChatGPT conversation context; it is not a byte-for-byte copy of the PDF.
+- The original v1.2 PDF was not found in connected Dropbox search. A recovered requirements baseline was committed as `docs/MASTER_BLUEPRINT.md` and saved as a Dropbox Paper document. It is not a byte-for-byte copy of the original PDF.
 
 ## Next exact task
 
