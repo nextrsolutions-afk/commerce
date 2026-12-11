@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main]
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: commerce-ci-${{ github.ref }}
   cancel-in-progress: false
@@ -19,17 +19,6 @@ jobs:
           node-version: 22
       - name: Install locked dependencies
         run: npm install
-      - name: Commit refreshed lockfile
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          git add package-lock.json
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git pull --rebase origin main
-            git commit -m "chore: refresh npm lockfile"
-            git push
-          fi
       - name: Record resolved top-level dependencies
         run: npm ls --depth=0
       - name: Audit production dependency advisories
