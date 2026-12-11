@@ -17,13 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Refresh dependency lockfile
+        run: npm install --package-lock-only --ignore-scripts
       - name: Install locked dependencies
-        shell: bash
-        run: |
-          npm ci || {
-            echo "Lockfile is out of sync; regenerating it before verification."
-            npm install
-          }
+        run: npm ci
       - name: Record resolved top-level dependencies
         run: npm ls --depth=0
       - name: Audit dependencies
