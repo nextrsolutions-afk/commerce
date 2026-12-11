@@ -35,7 +35,7 @@ The GitHub Actions workflow automatically attempts a named preview on pushes to 
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
 
-Add them in GitHub **Settings → Secrets and variables → Actions**. Do not commit credentials or share the API token in chat. The workflow runs:
+Add them in GitHub **Settings → Secrets and variables → Actions**. Do not commit credentials or share the API token in chat. The workflow supports manual execution: after saving both secrets, open [Commerce CI](https://github.com/nextrsolutions-afk/commerce/actions/workflows/ci.yml), select **Run workflow** on `main`, and wait for the preview URL in the deployment step. It also runs on pushes to `main`. The workflow runs:
 
 ```bash
 npx @vinext/cloudflare previews deploy --preview-name commerce-main
