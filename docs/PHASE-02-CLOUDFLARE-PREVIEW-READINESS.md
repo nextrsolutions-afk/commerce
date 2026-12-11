@@ -4,8 +4,8 @@ Date: 2026-12-11
 
 ## Verified result
 
-CI run: https://github.com/nextrsolutions-afk/commerce/actions/runs/48723722653  
-Verified workflow commit: 5be2548bc0589916dfaafbbb618fb124b3149f18  
+CI run: https://github.com/nextrsolutions-afk/commerce/actions/runs/48723866080  
+Verified workflow commit: a0ca1cf675379c17ec57509600cc23d1058365e8  
 Verified lockfile commit: 91749c6ee03efd4fa92c33cd2a6881c3086b1064
 
 - Lockfile refresh: PASS
@@ -19,14 +19,13 @@ Verified lockfile commit: 91749c6ee03efd4fa92c33cd2a6881c3086b1064
 
 ## Deployment status
 
-Cloudflare preview deployment was not performed. The CI log explicitly showed that the required Cloudflare Actions secrets were empty. No preview URL was returned.
+Cloudflare preview deployment was not performed. The CI log explicitly showed that both required Cloudflare Actions secrets were empty. No preview URL was returned.
 
 Required GitHub repository Actions secrets:
 - CLOUDFLARE_API_TOKEN
 - CLOUDFLARE_ACCOUNT_ID
 
-After an authorized Cloudflare account operator configures them, a new push to main triggers:
-`npx @vinext/cloudflare previews deploy --preview-name commerce-main`
+After an authorized Cloudflare account operator configures both secrets, open the [Commerce CI workflow](https://github.com/nextrsolutions-afk/commerce/actions/workflows/ci.yml), select **Run workflow** on `main`, and wait for the Cloudflare preview step to print its URL. Pushes to `main` also trigger the same preview attempt.
 
 ## Product scope
 
