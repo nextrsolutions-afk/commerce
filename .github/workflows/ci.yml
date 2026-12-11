@@ -41,11 +41,14 @@ jobs:
       - name: Production build
         run: npm run build
       - name: Deploy Cloudflare preview
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != ''
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx @vinext/cloudflare previews deploy --preview-name commerce-main
-      - name: Report preview deployment prerequisites
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (secrets.CLOUDFLARE_API_TOKEN == '' || secrets.CLOUDFLARE_ACCOUNT_ID == '')
-        run: echo "Build verified. Cloudflare preview deployment is waiting for repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID."
+        shell: bash
+        run: |
+          if [[ -n "$CLOUDFLARE_API_TOKEN" && -n "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            npx @vinext/cloudflare previews deploy --preview-name commerce-main
+          else
+            echo "Build verified. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to enable automatic previews."
+          fi
