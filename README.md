@@ -63,7 +63,8 @@ These are planning choices, not proof that services have been provisioned or tha
 
 ## Pending decisions and source material
 
-- Recovered project requirements are recorded in `docs/MASTER_BLUEPRINT.md` (v1.2 baseline, reconstructed from the prior ChatGPT planning conversation dated 11 December 2026).
+- The owner-provided, seven-page `Interactive_Cat_Ecommerce_Master_Blueprint_v1.2.pdf` is the authoritative planning source. It is saved in Dropbox at `/Interactive_Cat_Ecommerce_Master_Blueprint_v1.2.pdf`.
+- `docs/MASTER_BLUEPRINT.md` is the implementation-oriented Markdown companion. If any wording differs, the source PDF takes precedence.
 - Initial target market/country is not confirmed. This affects currency, payments, tax, shipping and legal requirements.
 - Store name/domain, language(s), currency, actual suppliers/catalogue, product data, prices and stock are not confirmed.
 - Shipping regions, carrier, fees, returns/refunds/warranty terms and support details are not confirmed.
@@ -78,7 +79,7 @@ Do not invent these details. Ask for or verify them before implementation depend
 - `.gitignore`: excludes dependencies, build output, local environment files, keys, logs and test artifacts.
 - `docs/ARCHITECTURE.md`: records system boundaries, proposed stack, security/domain rules, accessibility/performance guardrails and decisions that must not be guessed.
 - `docs/DELIVERY-PLAN.md`: defines staged implementation and evidence required to call each stage complete.
-- `docs/MASTER_BLUEPRINT.md`: recovered v1.2 requirements baseline covering storefront, commerce, 3D cat, grounded AI, Cloudflare architecture, security, SEO/GEO/AEO, accessibility, testing and delivery.
+- `docs/MASTER_BLUEPRINT.md`: implementation-oriented companion to the owner-provided v1.2 PDF, covering storefront, commerce, 3D cat, grounded AI, Cloudflare architecture, security, SEO/GEO/AEO, accessibility, testing and delivery.
 
 ## Current verification record
 
@@ -87,8 +88,9 @@ Do not invent these details. Ask for or verify them before implementation depend
 - The foundation files and recovered master blueprint are committed.
 - No application code, database, payment provider or Cloudflare deployment has been created yet.
 - No build/test result is claimed: there is not yet an application package to build or test.
-- The original v1.2 PDF was not found in connected Dropbox search. A recovered requirements baseline was committed as `docs/MASTER_BLUEPRINT.md` and saved as a Dropbox Paper document. It is not a byte-for-byte copy of the original PDF.
+- The owner uploaded the original v1.2 PDF in this conversation; Dropbox upload completed successfully at `/Interactive_Cat_Ecommerce_Master_Blueprint_v1.2.pdf` (45,162 bytes; modified 2026-12-11T05:19:40Z).
+- `docs/MASTER_BLUEPRINT.md` is the working Markdown companion, not a byte-for-byte copy of the PDF. The PDF is authoritative.
 
 ## Next exact task
 
-Inspect the owner's uploaded master blueprint/source files, reconcile requirements and decisions, then implement the application foundation and CI checks without inventing business, payment or policy details.
+Translate the authoritative PDF's Phase 1 requirements into a working app foundation and CI checks; validate Cloudflare Workers compatibility before selecting the adapter. Do not invent business, payment or policy details.
