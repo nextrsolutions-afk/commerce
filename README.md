@@ -1,70 +1,59 @@
 # NEXTR Commerce — Interactive Cat E-commerce
 
 Repository: https://github.com/nextrsolutions-afk/commerce  
-Status: Interactive 2D cat guide enhanced; CI and Cloudflare Workers Builds configuration aligned; latest deployment verification pending. Latest commits still require fresh CI verification.  
-Last verified CI commit: `eaba380aeac12346e436ada029d1a9304e1f9ab0`  
-Verified CI: https://github.com/nextrsolutions-afk/commerce/actions/runs/48725190422  
-Deployment target: Cloudflare Workers Preview
+Live development preview: https://commerce.nextrsolutions.workers.dev  
+Deployment target: Cloudflare Worker `commerce`  
+Current source branch: `main`
 
-## Project goal
-Build a responsive commerce platform with an optional interactive cat shopping guide. The cat must never block browsing, accessibility, the bag, or checkout.
+## Verified current state
 
-## Current storefront foundation
-- Responsive storefront and sample catalogue.
-- Search, category filtering and sorting.
-- Product detail routes.
-- Browser-local demo bag with quantity controls, per-item removal, clear-all control and illustrative subtotal.
-- Saved-items list with save/unsave controls on product cards and product detail pages; saved-only filtering and browser-local persistence.
-- Non-submitting order review; no real order or payment is created.
-- Interactive 2D cat face with pointer gaze, blinking, expression changes, tail sway and click reactions; shared between storefront and product detail pages. No rigged 3D cat or live AI provider is connected.
-- Metadata, visible keyboard focus and reduced-motion support.
-- Cloudflare Workers Vite plugin v2 and typed `cloudflare.config.ts`.
-- CI typecheck, unit tests, production build and dependency audit.
+The latest recorded Cloudflare Workers Builds run for commit `99e7e3223fa6a0edf35d1378428ba9609038f7c1` completed successfully and deployed the Worker. The production build command runs TypeScript checks and unit tests before building.
 
-## Latest verified CI
-Run: https://github.com/nextrsolutions-afk/commerce/actions/runs/48725190422
-- TypeScript typecheck: passed.
-- Unit tests: 16 passed, 0 failed.
+- Cloudflare build: successful.
+- Unit tests at the last verified CI run: 17 passed, 0 failed.
+- TypeScript check: passed.
 - Cloudflare-targeted production build: passed.
-- Production dependency audit: 0 reported vulnerabilities.
-- Cloudflare preview deployment: skipped because `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are not configured.
+- Dependency audit at the last verified CI run: 0 reported vulnerabilities.
 
-The workflow refreshes the npm lockfile, installs from it with `npm ci`, runs blocking full and production dependency audits, then commits the verified lockfile. The latest successful run includes all these steps. The last recorded successful CI run predates the newest interactive-cat commits. Do not treat those newer commits as verified until a new workflow run passes.
+Re-run CI and confirm the latest Cloudflare build after every new main-branch change. A previous successful run does not verify later commits.
 
-## Cloudflare preview
-Cloudflare Workers Builds is connected directly to this repository's `main` branch. It builds and deploys the configured `commerce` Worker automatically on pushes. GitHub Actions remains responsible for quality checks. Cloudflare's separate branch-preview configuration is enabled for non-main branches.
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
+## Implemented storefront foundation
 
-Do not commit credentials or share API tokens in chat. The connected Cloudflare Workers Builds integration owns deployment; GitHub Actions does not duplicate that deployment.
+- Responsive storefront with illustrative sample catalogue.
+- Search, category navigation, filtering and sorting.
+- Product detail pages with quantity selection.
+- Browser-local demo bag with quantity changes, per-item removal and illustrative subtotal.
+- Saved-item / wishlist support using browser local storage on the storefront and product detail pages; category pages now use the same saved-item store.
+- Non-submitting order review; no real order or payment is created.
+- Interactive 2D cat face with pointer gaze, blinking, expression changes, tail movement and click reactions.
+- Keyboard focus styling, reduced-motion handling and page metadata.
+- Cloudflare Workers Vite integration and typed `cloudflare.config.ts`.
+- GitHub Actions quality checks and Cloudflare Workers Builds deployment on pushes to `main`.
 
-```bash
-npx cf build\nnpx cf deploy --prebuilt
-```
+## Cat implementation status
 
-A successful CI build alone is not a deployment. Confirm the Cloudflare Workers Builds run and its deployment URL before calling the site deployed. See [Cloudflare preview setup](docs/CLOUDFLARE-PREVIEW.md).
+The current cat is a lightweight CSS/React 2D face. It is not a realistic 3D animal. The repository does not yet contain a licensed GLB/glTF cat model or a Three.js-based 3D viewer. A rigged 3D model must be obtained and verified before integration; its source, license and required attribution must be recorded. The 2D guide remains the fallback until a real 3D asset is integrated and tested.
 
-## Important limitations
-All catalogue items, ratings and prices are synthetic sample data. Currency is illustrative. Market, suppliers, shipping, tax, returns, warranty and payment provider remain unconfirmed. There is no production database, real inventory, customer authentication, checkout, payment processing, or order workflow. The cat is not a finished 3D character and is not connected to a live AI service. Saved items are stored only in the current browser and are not synced across accounts or devices. Keep real purchases disabled until the business requirements and authorized adult operator are in place.
+## Important commerce limitations
 
-## Project records
-Dropbox workspace: `/NEXTR-Commerce/`
-- `00-Blueprint-and-Requirements`
-- `01-Development-Logs`
-- `02-Design-and-Assets`
-- `03-Source-Code-Records`
-- `04-Testing-and-QA`
-- `05-Deployment-and-Operations`
-- `06-Research-and-Decisions`
+All catalogue items, ratings and prices are synthetic sample data. Currency is illustrative. Market, suppliers, shipping, tax, returns, warranty and payment provider remain unconfirmed. There is no production database, real inventory, customer authentication, checkout, payment processing or order workflow. Saved items and the demo bag are stored only in the current browser and are not synced across accounts or devices.
 
-The reconstructed master requirements baseline is in `docs/MASTER_BLUEPRINT.md` and the Dropbox Paper master blueprint. Verification history is recorded in Dropbox at `/NEXTR-Commerce/04-Testing-and-QA/2026-12-11 Phase 01 CI Verification Report.paper`.
+Keep real purchases disabled until the operating market, verified catalogue, policies, infrastructure and authorized business operator are established. Any regulated payment or business account must be handled by an eligible adult/legal operator.
+
+## Cloudflare deployment
+
+Cloudflare Workers Builds is connected to this repository's `main` branch and deploys the `commerce` Worker after pushes. GitHub Actions performs source quality checks separately. Do not add duplicate deployment workflows or commit credentials.
+
+See [Cloudflare preview setup](docs/CLOUDFLARE-PREVIEW.md).
 
 ## Development
+
 Node.js 22+ and npm:
+
 - `npm ci`
 - `npm run dev`
 - `npm run typecheck`
 - `npm test`
 - `npm run build`
 
-Keep secrets and customer/payment data out of Git and Dropbox. Never mark a phase complete without runtime evidence.
+Keep secrets and customer/payment data out of Git. Never mark a phase complete without current test, build and deployment evidence.
