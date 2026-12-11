@@ -45,3 +45,8 @@
 .save-product{position:absolute;right:11px;top:11px;z-index:2;width:32px;height:32px;border:1px solid #d8d2c9;border-radius:50%;background:#fffaf0eF;font-size:17px;line-height:1;color:#514b43}
 .save-product.saved{background:#292824;color:white;border-color:#292824}
 @media(max-width:650px){.header-tools{gap:8px}.saved-header{padding:7px 9px;font-size:9px}.saved-toolbar{margin-top:9px}.save-product{right:8px;top:8px;width:29px;height:29px}}
+
+.detail-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.detail-actions .detail-add{margin:14px 0 16px}
+.detail-save{border:1px solid #d8d2c9;background:transparent;padding:14px 16px;font-size:10px}
+.detail-save.saved{background:#eee8df;border-color:#b7a18e;color:#514235}
