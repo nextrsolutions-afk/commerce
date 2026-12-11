@@ -34,3 +34,5 @@ test-results/
 # Local tooling
 .vscode/
 .idea/
+
+.cloudflare/
