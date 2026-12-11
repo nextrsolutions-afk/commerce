@@ -1,7 +1,7 @@
 # NEXTR Commerce — Interactive Cat E-commerce
 
 Repository: https://github.com/nextrsolutions-afk/commerce  
-Status: Interactive 2D cat guide enhanced; CI and Cloudflare preview deployment job updated. Latest commits still require fresh CI verification.  
+Status: Interactive 2D cat guide enhanced; CI and Cloudflare Workers Builds configuration aligned; latest deployment verification pending. Latest commits still require fresh CI verification.  
 Last verified CI commit: `eaba380aeac12346e436ada029d1a9304e1f9ab0`  
 Verified CI: https://github.com/nextrsolutions-afk/commerce/actions/runs/48725190422  
 Deployment target: Cloudflare Workers Preview
@@ -32,17 +32,17 @@ Run: https://github.com/nextrsolutions-afk/commerce/actions/runs/48725190422
 The workflow refreshes the npm lockfile, installs from it with `npm ci`, runs blocking full and production dependency audits, then commits the verified lockfile. The latest successful run includes all these steps. The last recorded successful CI run predates the newest interactive-cat commits. Do not treat those newer commits as verified until a new workflow run passes.
 
 ## Cloudflare preview
-The GitHub Actions workflow now includes a separate preview-deployment job after quality checks. It attempts a named preview on pushes to `main` once the authorized Cloudflare account operator adds these repository secrets:
+Cloudflare Workers Builds is connected directly to this repository's `main` branch. It builds and deploys the configured `commerce` Worker automatically on pushes. GitHub Actions remains responsible for quality checks. Cloudflare's separate branch-preview configuration is enabled for non-main branches.
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
 
-Add them in GitHub **Settings → Secrets and variables → Actions**. Do not commit credentials or share the API token in chat. The workflow supports manual execution: after saving both secrets, open [Commerce CI](https://github.com/nextrsolutions-afk/commerce/actions/workflows/ci.yml), select **Run workflow** on `main`, and wait for the preview URL in the deployment step. It also runs on pushes to `main`. The workflow runs:
+Do not commit credentials or share API tokens in chat. The connected Cloudflare Workers Builds integration owns deployment; GitHub Actions does not duplicate that deployment.
 
 ```bash
-npx @vinext/cloudflare previews deploy --preview-name commerce-main
+npx cf build\nnpx cf deploy --prebuilt
 ```
 
-A successful CI build alone is not a deployment. The preview is considered deployed only after the Cloudflare step returns a preview URL. See [Cloudflare preview setup](docs/CLOUDFLARE-PREVIEW.md).
+A successful CI build alone is not a deployment. Confirm the Cloudflare Workers Builds run and its deployment URL before calling the site deployed. See [Cloudflare preview setup](docs/CLOUDFLARE-PREVIEW.md).
 
 ## Important limitations
 All catalogue items, ratings and prices are synthetic sample data. Currency is illustrative. Market, suppliers, shipping, tax, returns, warranty and payment provider remain unconfirmed. There is no production database, real inventory, customer authentication, checkout, payment processing, or order workflow. The cat is not a finished 3D character and is not connected to a live AI service. Saved items are stored only in the current browser and are not synced across accounts or devices. Keep real purchases disabled until the business requirements and authorized adult operator are in place.
