@@ -14,7 +14,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
+      - name: Install dependencies and generate lockfile
+        run: npm install
+      - name: Record resolved top-level dependencies
+        run: npm ls --depth=0
+      - name: Audit production dependency advisories
+        shell: bash
+        run: |
+          npm audit --omit=dev --json > npm-audit-production.json || true
+          node -e "const a=require('./npm-audit-production.json'); console.log('Production dependency advisories:', JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name,v] of Object.entries(a.vulnerabilities ?? {})) console.log(name, v.severity, 'range:', v.range, 'fix:', JSON.stringify(v.fixAvailable));"
+      - name: Upload lockfile and audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-01-ci-evidence
+          path: |
+            package-lock.json
+            npm-audit-production.json
+          if-no-files-found: error
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build
