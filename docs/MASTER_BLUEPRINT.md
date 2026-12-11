@@ -1,11 +1,12 @@
 # Interactive Cat E-commerce — Master Blueprint v1.2
 
-**Source record:** Reconstructed from the prior ChatGPT project-planning conversation dated 11 December 2026 and the confirmed project decisions retained in that conversation.  
+**Primary source:** Owner-provided `Interactive_Cat_Ecommerce_Master_Blueprint_v1.2.pdf` (7 pages, dated 11 December 2026), uploaded in this conversation and saved in Dropbox at `/Interactive_Cat_Ecommerce_Master_Blueprint_v1.2.pdf`.  
+**Working copy:** This Markdown document is a structured implementation companion; consult the PDF for the authoritative original wording.  
 **Repository:** `nextrsolutions-afk/commerce`  
 **Status:** Requirements baseline for implementation; not a claim that the application exists or is deployed.  
 **Deployment target:** Cloudflare.
 
-> This document captures the prior v1.2 project direction and the detailed requirements recoverable from the earlier conversation. It deliberately distinguishes confirmed requirements from decisions that still require owner/business input. It supersedes the unrelated older AeroTech static storefront demo brief for this repository.
+> This working document supplements the owner-provided PDF. The PDF remains the source of truth for its original scope, section ordering and wording. This Markdown companion expands implementation-oriented details while distinguishing confirmed requirements from decisions that still require owner/business input. The unrelated older AeroTech static storefront demo brief is not the governing scope for this repository.
 
 ## 1. Product vision
 
@@ -317,7 +318,7 @@ Record test commands, outcomes and known defects in the repository. Never claim 
 
 ## 13. Delivery roadmap
 
-1. **Source alignment:** use this recovered v1.2 baseline, reconcile later owner-provided changes and record unresolved business decisions.
+1. **Source alignment:** use the owner-provided v1.2 PDF as the single planning baseline, reconcile later owner-provided changes and record unresolved business decisions.
 2. **Foundation:** app framework, TypeScript, design tokens, responsive shell, lint/typecheck/test/build scripts and CI.
 3. **Catalogue:** schema, approved sample fixtures, home/category/search/product routes, filters, metadata and product media.
 4. **Commerce core:** database migrations, cart, pricing, inventory, order creation, customer identity and admin roles.
@@ -347,9 +348,8 @@ Where an account or provider requires an adult or legally authorized business op
 
 ## 15. Source and status integrity
 
-- This v1.2 record is based on the prior ChatGPT conversation that created the blueprint on 11 December 2026.
-- The original generated PDF was titled `Interactive_Cat_Ecommerce_Master_Blueprint_v1.2.pdf`.
-- A Dropbox search for that exact filename returned no matching file. The prior artifact was not located in the connected Dropbox search.
-- This repository copy is a recoverable project requirements baseline from the prior conversation, not a byte-for-byte extraction of the original PDF.
+- The authoritative source is the owner-provided seven-page PDF `Interactive_Cat_Ecommerce_Master_Blueprint_v1.2.pdf`, dated 11 December 2026.
+- The PDF was uploaded to Dropbox at `/Interactive_Cat_Ecommerce_Master_Blueprint_v1.2.pdf` on 11 December 2026.
+- This Markdown file is an implementation-oriented companion, not a byte-for-byte transcription of the PDF. Where wording or scope differs, follow the PDF unless the owner explicitly approves a change.
 - The older AeroTech prompt-pack describes a static frontend demo with simulated checkout and is not the governing scope for this full commerce project.
 - Current repository implementation status must be recorded in README and delivery notes; this blueprint does not assert that any app feature, provider or deployment has been implemented.
