@@ -1,7 +1,7 @@
 # NEXTR Commerce — Interactive Cat E-commerce
 
 Repository: nextrsolutions-afk/commerce  
-Status: Phase 1 application foundation implemented and CI verified  
+Status: Phase 1 verified; Phase 2 product detail and Cloudflare deployment configuration in progress  
 Last updated: 2026-12-11  
 Deployment target: Cloudflare Workers (runtime preview not yet completed)
 
@@ -16,10 +16,23 @@ Build a complete, responsive e-commerce platform with a distinctive, realistic i
 - Demo bag with quantity controls and illustrative subtotal.
 - Non-submitting order review; no order or payment is created.
 - Optional cat-guide UI preview; no 3D model or live AI provider is connected.
+- Product detail routes for every sample catalogue item.
+- Demo bag persistence in the current browser using validated product IDs and quantities.
+- Cloudflare Vite plugin v2 configuration and typed `cloudflare.config.ts` deployment source.
 - Metadata, visible keyboard focus, and reduced-motion support.
 - Catalogue unit tests.
 - Pinned direct dependency versions and committed package-lock.json.
 - CI uses npm ci, TypeScript, unit tests, production build and production dependency audit.
+
+## Latest verified CI (Phase 1)
+Run: https://github.com/nextrsolutions-afk/commerce/actions/runs/48721392200
+
+The latest Cloudflare config and dependency additions are not covered by that earlier run; a fresh CI run is required before considering Phase 2 verified.
+
+## Current Phase 2 work
+- Product detail pages and saved demo bag exist in source.
+- Cloudflare config is being aligned with the current vinext + Cloudflare Vite plugin v2 workflow.
+- Cloudflare preview/deployment requires an authorized Cloudflare account session or API token; no credentials are stored in the repository.
 
 ## Latest verified CI
 Run: https://github.com/nextrsolutions-afk/commerce/actions/runs/48721392200
