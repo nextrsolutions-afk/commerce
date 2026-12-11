@@ -16,9 +16,9 @@ export default function CatGuideFace(){
   setPurr(true);
   window.setTimeout(()=>setPurr(false),850);
  }
- return <span className={`cat-face cat-look-${look} cat-mood-${mood}${purr?" cat-purr":""}`}
-  aria-label="Interactive animated cat guide" role="img"
+ return <button type="button" className={`cat-face cat-look-${look} cat-mood-${mood}${purr?" cat-purr":""}`}
+  aria-label={`Cat guide, ${mood} expression. Activate to change expression.`}
   onPointerMove={track} onPointerLeave={()=>setLook("center")} onClick={react}>
   <i>⌃　⌃</i><b>•　•</b><small>⌣</small><span className="cat-tail"/>
- </span>;
+ </button>;
 }
