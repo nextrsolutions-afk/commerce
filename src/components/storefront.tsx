@@ -4,7 +4,17 @@ import { categories,products,type Product } from "../data/products";
 import { filterProducts,type SortMode } from "../lib/catalog";
 import { restoreWishlist,serializeWishlist,toggleWishlistItem } from "../lib/wishlist-storage";
 import { useDemoCart } from "./use-demo-cart";
-function CatFace(){return <span className="cat-face" aria-hidden="true"><i>⌃　⌃</i><b>•　•</b><small>⌣</small></span>;}
+function CatFace(){
+ const [look,setLook]=useState("center");
+ const [mood,setMood]=useState("curious");
+ const [purr,setPurr]=useState(false);
+ function track(e:React.PointerEvent<HTMLSpanElement>){
+  const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  setLook(x<.35?"left":x>.65?"right":y<.25?"up":"center");
+ }
+ function react(){setMood((m)=>m==="curious"?"happy":m==="happy"?"surprised":"curious");setPurr(true);window.setTimeout(()=>setPurr(false),850);}
+ return <span className={`cat-face cat-look-${look} cat-mood-${mood}${purr?" cat-purr":""}`} aria-label="Interactive animated cat guide" role="button" tabIndex={0} onPointerMove={track} onPointerLeave={()=>setLook("center")} onClick={react} onKeyDown={(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();react();}}}><i>⌃　⌃</i><b>•　•</b><small>⌣</small><span className="cat-tail"/></span>;
+}
 const WISHLIST_KEY="nextr-commerce:wishlist:v1";
 export default function Storefront(){
  const [query,setQuery]=useState(""),[category,setCategory]=useState("All"),[sort,setSort]=useState<SortMode>("featured");
@@ -30,7 +40,7 @@ export default function Storefront(){
    <div className="results"><span>{shown.length} sample {shown.length===1?"item":"items"}</span><span>{savedOnly?"SAVED ITEMS":"DEMO CATALOGUE · NOT FOR PURCHASE"}</span></div>
    {shown.length?<div className="grid">{shown.map((p)=><article className="product" key={p.id}><a className={"product-art art-"+p.tone} href={"/products/"+p.slug} aria-label={"View "+p.name+" details"}><span className="art-shape">{p.visual}</span><small className="quick">View details ↗</small></a><button className={savedIds.includes(p.id)?"save-product saved":"save-product"} onClick={()=>toggleSaved(p.id)} aria-label={savedIds.includes(p.id)?"Remove "+p.name+" from saved items":"Save "+p.name} aria-pressed={savedIds.includes(p.id)}>{savedIds.includes(p.id)?"♥":"♡"}</button><div className="product-meta"><span>{p.category}</span><span>★ {p.rating.toFixed(1)}</span></div><h3><a href={"/products/"+p.slug}>{p.name}</a></h3><p>{p.description}</p><div className="product-bottom"><b>{"Demo $" + p.price.toFixed(2)}</b><button onClick={()=>add(p)} aria-label={"Add "+p.name+" to bag"}>＋</button></div></article>)}</div>:<div className="empty"><h3>{savedOnly?"Nothing saved yet.":"No matches just yet."}</h3><p>{savedOnly?"Save an item with the heart button and it will appear here.":"Try another search or clear the selected category."}</p><button onClick={()=>{setQuery("");setCategory("All");setSavedOnly(false);}}>Clear filters ↗</button></div>}
   </section>
-  <section className="guide-banner"><div className="guide-avatar"><CatFace/></div><div><p className="eyebrow">MEET YOUR LITTLE GUIDE</p><h2>A helpful paw, <em>along the way.</em></h2><p>Our cat guide is being built to make discovering the store a little easier. It’s optional, always.</p></div><button className="light-button" onClick={()=>setGuideOpen(true)}>Meet the guide ↗</button></section>
+  <section className="guide-banner"><div className="guide-avatar"><CatFace/></div><div><p className="eyebrow">MEET YOUR LITTLE GUIDE</p><h2>A helpful paw, <em>along the way.</em></h2><p>Move your pointer over the cat’s face to see its eyes follow. Tap it to change its expression.</p></div><button className="light-button" onClick={()=>setGuideOpen(true)}>Meet the guide ↗</button></section>
   <footer className="footer"><a className="brand" href="#">NEXTR<span>.</span></a><p>Thoughtful finds for everyday life.</p><small>© 2026 NEXTR Commerce · Development preview</small></footer>
   <button className="cat-float" onClick={()=>setGuideOpen((v)=>!v)} aria-label={guideOpen?"Close cat guide":"Open cat guide"}><CatFace/><i/></button>
   {guideOpen&&<aside className="guide-pop" aria-label="Cat guide preview"><div><CatFace/><b>Your little guide</b><button onClick={()=>setGuideOpen(false)} aria-label="Close guide">×</button></div><p>Hi! I can help you browse this sample store. Choose a collection to explore, or open your demo bag.</p><div className="guide-quick-actions"><button onClick={()=>{setCategory("Tech");setSavedOnly(false);setGuideOpen(false);document.getElementById("collection")?.scrollIntoView({behavior:"smooth"});}}>Explore tech</button><button onClick={()=>{setCategory("Desk");setSavedOnly(false);setGuideOpen(false);document.getElementById("collection")?.scrollIntoView({behavior:"smooth"});}}>Workspace</button><button onClick={()=>{setCategory("Travel");setSavedOnly(false);setGuideOpen(false);document.getElementById("collection")?.scrollIntoView({behavior:"smooth"});}}>Travel</button><button onClick={()=>{setGuideOpen(false);setCartOpen(true);}}>Open demo bag</button></div><small>I’m a local preview guide, not a live AI or store support service. Stock, delivery, warranties and payments are not connected.</small></aside>}
