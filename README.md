@@ -9,7 +9,7 @@ Deployment target: Cloudflare Workers (runtime preview not yet completed)
 Build a complete, responsive e-commerce platform with a distinctive, realistic interactive 3D cat assistant. The cat is an optional shopping guide, not a requirement for browsing or purchasing.
 
 ## Phase 1 — Verified application foundation
-- App Router-compatible React application using vinext 1.4.8 and Vite 8.4.2.
+- Pages Router-compatible React application using vinext 1.4.8 and Vite 8.4.2.
 - Cloudflare Vite plugin configured for the initial Workers compatibility trial.
 - Responsive storefront with category navigation, text search, category filters and sorting.
 - Six synthetic catalogue fixtures with clearly labelled demo prices and ratings.
@@ -74,3 +74,7 @@ Node.js 22+ and npm 10.9.9:
 - npm run build
 
 Keep secrets and customer/payment data out of Git and Dropbox. Never mark a phase complete without evidence.
+
+
+## Cloudflare runtime compatibility
+The storefront uses vinext Pages Router with Cloudflare Workers' Vite plugin. This avoids the App Router RSC build path while the current RSC/Cloudflare build incompatibility is unresolved. The Cloudflare Worker config remains in `cloudflare.config.ts`. This configuration still requires a fresh CI build and an authenticated Cloudflare preview before deployment is considered verified.
