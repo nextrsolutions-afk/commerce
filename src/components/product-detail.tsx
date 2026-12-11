@@ -10,7 +10,8 @@ function CatFace(){return <CatGuideFace/>;}
 export default function ProductDetail({product}:{product:Product}) {
  const cart=useDemoCart();
  const [added,setAdded]=useState(false);
- const [saved,setSaved]=useState(false);\n const [quantity,setQuantity]=useState(1);
+ const [saved,setSaved]=useState(false);
+ const [quantity,setQuantity]=useState(1);
  useEffect(()=>{try{setSaved(restoreWishlist(window.localStorage.getItem("nextr-commerce:wishlist:v1"),products).includes(product.id));}catch{setSaved(false);}},[product.id]);
  function toggleSaved(){try{const current=restoreWishlist(window.localStorage.getItem("nextr-commerce:wishlist:v1"),products);const next=toggleWishlistItem(current,product.id);window.localStorage.setItem("nextr-commerce:wishlist:v1",serializeWishlist(next,products));setSaved(next.includes(product.id));}catch{setSaved((value)=>!value);}}
  return <main className="detail-shell">
