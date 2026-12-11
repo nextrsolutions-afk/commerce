@@ -13,12 +13,11 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "deploy:cloudflare": "vinext-cloudflare deploy",
-    "preview:cloudflare": "vinext-cloudflare previews deploy --preview-name nextr-commerce-preview"
+    "start": "vinext start"
   },
   "dependencies": {
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-server-dom-webpack": "19.3.1",
     "vinext": "1.4.8"
   },
   "devDependencies": {
@@ -26,12 +25,12 @@
     "@types/node": "22.20.8",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-rsc": "0.5.41",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vite": "8.4.2",
     "@vinext/cloudflare": "1.5.1",
-    "cf": "1.0.0"
+    "cf": "1.0.0",
+    "@vitejs/plugin-react": "5.1.4"
   },
   "packageManager": "npm@10.9.9",
   "overrides": {
