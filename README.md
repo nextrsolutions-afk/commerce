@@ -2,8 +2,8 @@
 
 Repository: https://github.com/nextrsolutions-afk/commerce  
 Status: Phase 2 source checks and Cloudflare-targeted build verified; live preview awaits Cloudflare credentials.  
-Last verified commit: `cfdecae3a6a6f51f58684417b26022347eb60d25`  
-Verified CI: https://github.com/nextrsolutions-afk/commerce/actions/runs/48722996558  
+Last verified CI commit: `5be2548bc0589916dfaafbbb618fb124b3149f18`  
+Verified CI: https://github.com/nextrsolutions-afk/commerce/actions/runs/48723722653  
 Deployment target: Cloudflare Workers Preview
 
 ## Project goal
@@ -28,7 +28,7 @@ Run: https://github.com/nextrsolutions-afk/commerce/actions/runs/48722996558
 - Production dependency audit: 0 reported vulnerabilities.
 - Cloudflare preview deployment: skipped because `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are not configured.
 
-The workflow now checks the committed lockfile first, regenerates it if it is stale, and commits the refreshed lockfile after successful verification. It also runs a blocking dependency audit. This keeps dependency installation reproducible after dependency changes.
+The workflow refreshes the npm lockfile, installs from it with `npm ci`, runs blocking full and production dependency audits, then commits the verified lockfile. The latest successful run includes all these steps.
 
 ## Cloudflare preview
 The GitHub Actions workflow automatically attempts a named preview on pushes to `main` once the authorized Cloudflare account operator adds these repository secrets:
