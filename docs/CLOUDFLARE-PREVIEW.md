@@ -1,6 +1,6 @@
 # Cloudflare Preview Deployment
 
-The repository is configured to create or update a persistent Cloudflare Worker Preview named `commerce-main` after a successful push to `main`, or when the workflow is manually run on `main`.
+The CI workflow now has a separate Cloudflare preview job after quality checks. On pushes to `main`, it deploys a Worker Preview named `commerce-main` only when both Cloudflare repository secrets are present. Otherwise the job records a clear skip message. The workflow does not currently expose a manual dispatch trigger for deployment.
 
 ## One-time account setup
 
@@ -19,7 +19,7 @@ After both secrets are saved:
 3. Wait for dependency installation, audits, typecheck, tests and production build.
 4. Open the `Deploy Cloudflare preview` step and copy the Preview URL printed by Cloudflare.
 
-The same workflow also attempts preview deployment after a successful push to `main`. It runs:
+After a successful push to `main`, the deployment job runs:
 
 ```bash
 npx @vinext/cloudflare previews deploy --preview-name commerce-main
@@ -29,7 +29,7 @@ The deployment command creates a Worker Preview and prints its URL. It requires 
 
 ## What the preview contains
 
-The current storefront is a development preview with sample catalogue data and a browser-local demo cart. It is not yet a live commerce system: real inventory, database, customer authentication, checkout, payment processing, shipping, tax, and production policies remain unconfigured. The cat guide is currently an interface prototype, not a finished 3D character.
+The current storefront is a development preview with sample catalogue data and a browser-local demo cart. It is not yet a live commerce system: real inventory, database, customer authentication, checkout, payment processing, shipping, tax, and production policies remain unconfigured. The cat currently has an interactive 2D face with gaze, blink, expression and tail effects; it is not a rigged 3D character.
 
 ## Verification
 
