@@ -3,8 +3,9 @@ import { useEffect,useState } from "react";
 import { products,type Product } from "../data/products";
 import { restoreWishlist,serializeWishlist,toggleWishlistItem } from "../lib/wishlist-storage";
 import { useDemoCart } from "./use-demo-cart";
+import CatGuideFace from "./cat-guide-face";
 
-function CatFace(){return <span className="cat-face" aria-hidden="true"><i>⌃　⌃</i><b>•　•</b><small>⌣</small></span>;}
+function CatFace(){return <CatGuideFace/>;}
 
 export default function ProductDetail({product}:{product:Product}) {
  const cart=useDemoCart();
