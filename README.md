@@ -1,7 +1,7 @@
 # Commerce — Interactive Cat E-commerce
 
 **Repository:** nextrsolutions-afk/commerce  
-**Status:** Planning baseline — implementation has not started  
+**Status:** Repository foundation and architecture documentation committed — application implementation is pending blueprint alignment  
 **Last updated:** 2026-12-11  
 **Deployment target:** Cloudflare
 
@@ -73,13 +73,21 @@ These are planning choices, not proof that services have been provisioned or tha
 
 Do not invent these details. Ask for or verify them before implementation depends on them.
 
+## Repository foundation added
+
+- `.gitignore`: excludes dependencies, build output, local environment files, keys, logs and test artifacts.
+- `docs/ARCHITECTURE.md`: records system boundaries, proposed stack, security/domain rules, accessibility/performance guardrails and decisions that must not be guessed.
+- `docs/DELIVERY-PLAN.md`: defines staged implementation and evidence required to call each stage complete.
+
 ## Current verification record
 
-- Repository access verified: public repository `nextrsolutions-afk/commerce`.
-- Default branch: `main`.
-- Repository was empty at initial inspection (reported size 0 KB).
-- This README is the first project file. No application code, database, payment provider or Cloudflare deployment has been created yet.
+- Repository access verified: public repository `nextrsolutions-afk/commerce`, default branch `main`, with push/admin permissions.
+- Initial repository tree contained only this README.
+- The three foundation files above were committed successfully.
+- No application code, database, payment provider or Cloudflare deployment has been created yet.
+- No build/test result is claimed: there is not yet an application package to build or test.
+- The master blueprint and related source files are still required to reconcile exact scope before framework and feature implementation.
 
 ## Next exact task
 
-Receive and inspect the owner's master blueprint/source files, reconcile them against this README, then add the detailed approved project documentation before beginning the application foundation.
+Inspect the owner's uploaded master blueprint/source files, reconcile requirements and decisions, then implement the application foundation and CI checks without inventing business, payment or policy details.
