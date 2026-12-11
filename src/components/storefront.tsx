@@ -3,6 +3,7 @@ import { useEffect,useMemo,useState } from "react";
 import { categories,products,type Product } from "../data/products";
 import { filterProducts,type SortMode } from "../lib/catalog";
 import { restoreWishlist,serializeWishlist,toggleWishlistItem } from "../lib/wishlist-storage";
+import { useDemoCart } from "./use-demo-cart";
 import CatGuideFace from "./cat-guide-face";
 function CatFace(){return <CatGuideFace/>;}
 const WISHLIST_KEY="nextr-commerce:wishlist:v1";
