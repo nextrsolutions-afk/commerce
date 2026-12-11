@@ -1,7 +1,7 @@
 "use client";
 import { useEffect,useMemo,useState } from "react";
 import { products,type Product } from "../data/products";
-import { calculateDemoSubtotal } from "../lib/catalog";
+import { calculateDemoSubtotal,normalizeCartQuantity } from "../lib/catalog";
 import { restoreDemoCart,serializeDemoCart,type DemoCartLine } from "../lib/cart-storage";
 
 const STORAGE_KEY="nextr-commerce:demo-cart:v1";
