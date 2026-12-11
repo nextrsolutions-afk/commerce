@@ -13,7 +13,7 @@ function CatFace(){
   setLook(x<.35?"left":x>.65?"right":y<.25?"up":"center");
  }
  function react(){setMood((m)=>m==="curious"?"happy":m==="happy"?"surprised":"curious");setPurr(true);window.setTimeout(()=>setPurr(false),850);}
- return <span className={`cat-face cat-look-${look} cat-mood-${mood}${purr?" cat-purr":""}`} aria-label="Interactive animated cat guide" role="button" tabIndex={0} onPointerMove={track} onPointerLeave={()=>setLook("center")} onClick={react} onKeyDown={(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();react();}}}><i>⌃　⌃</i><b>•　•</b><small>⌣</small><span className="cat-tail"/></span>;
+ return <span className={`cat-face cat-look-${look} cat-mood-${mood}${purr?" cat-purr":""}`} aria-label="Animated cat guide" role="img" onPointerMove={track} onPointerLeave={()=>setLook("center")} onClick={react}><i>⌃　⌃</i><b>•　•</b><small>⌣</small><span className="cat-tail"/></span>;
 }
 const WISHLIST_KEY="nextr-commerce:wishlist:v1";
 export default function Storefront(){
