@@ -1,9 +1,9 @@
 # NEXTR Commerce — Interactive Cat E-commerce
 
 Repository: https://github.com/nextrsolutions-afk/commerce  
-Status: Phase 3 saved-items feature verified; live preview awaits Cloudflare credentials.  
-Last verified CI commit: `b459a60349f204bd00dfe301b820efcae527b98b`  
-Verified CI: https://github.com/nextrsolutions-afk/commerce/actions/runs/48724741155  
+Status: Phase 5 cat-guide shortcuts and Phase 4 demo-bag controls verified; live preview awaits Cloudflare credentials.  
+Last verified CI commit: `eaba380aeac12346e436ada029d1a9304e1f9ab0`  
+Verified CI: https://github.com/nextrsolutions-afk/commerce/actions/runs/48725190422  
 Deployment target: Cloudflare Workers Preview
 
 ## Project goal
@@ -13,23 +13,23 @@ Build a responsive commerce platform with an optional interactive cat shopping g
 - Responsive storefront and sample catalogue.
 - Search, category filtering and sorting.
 - Product detail routes.
-- Browser-local demo bag with quantity controls and illustrative subtotal.
+- Browser-local demo bag with quantity controls, per-item removal, clear-all control and illustrative subtotal.
 - Saved-items list with save/unsave controls on product cards and product detail pages; saved-only filtering and browser-local persistence.
 - Non-submitting order review; no real order or payment is created.
-- Cat-guide interface preview; no 3D model or live AI provider is connected.
+- Cat-guide interface preview with quick links to Tech, Workspace, Travel and demo bag; no 3D model or live AI provider is connected.
 - Metadata, visible keyboard focus and reduced-motion support.
 - Cloudflare Workers Vite plugin v2 and typed `cloudflare.config.ts`.
 - CI typecheck, unit tests, production build and dependency audit.
 
 ## Latest verified CI
-Run: https://github.com/nextrsolutions-afk/commerce/actions/runs/48722996558
+Run: https://github.com/nextrsolutions-afk/commerce/actions/runs/48725190422
 - TypeScript typecheck: passed.
-- Unit tests: 12 passed, 0 failed.
+- Unit tests: 16 passed, 0 failed.
 - Cloudflare-targeted production build: passed.
 - Production dependency audit: 0 reported vulnerabilities.
 - Cloudflare preview deployment: skipped because `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are not configured.
 
-The workflow refreshes the npm lockfile, installs from it with `npm ci`, runs blocking full and production dependency audits, then commits the verified lockfile. The latest successful run includes all these steps.
+The workflow refreshes the npm lockfile, installs from it with `npm ci`, runs blocking full and production dependency audits, then commits the verified lockfile. The latest successful run includes all these steps. The latest CI run also confirms the current cart and cat-guide changes compile and pass the test suite.
 
 ## Cloudflare preview
 The GitHub Actions workflow automatically attempts a named preview on pushes to `main` once the authorized Cloudflare account operator adds these repository secrets:
