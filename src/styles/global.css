@@ -100,3 +100,12 @@
 .category-footer small{font-size:9px;color:#888279}
 @media(max-width:900px){.category-shell{padding:0 4%}.category-header nav{gap:18px}}
 @media(max-width:650px){.category-shell{padding:0 18px}.category-header{height:67px}.category-header nav{gap:10px}.category-header nav a{font-size:9px}.category-intro{padding:34px 0 27px}.category-intro h1{font-size:45px}.category-toolbar{align-items:stretch;flex-direction:column;gap:8px}.category-toolbar .search{max-width:none}.category-sort select{padding-left:0}.category-results{padding:22px 0 50px}.category-footer{min-height:115px;flex-wrap:wrap;padding:18px 0;gap:8px}.category-footer small{width:100%;order:3}}
+
+
+/* Phase 4: bespoke catalogue illustrations */
+.product-illustration{display:block;width:min(78%,260px);height:78%;overflow:visible;filter:drop-shadow(0 13px 13px #3e34251c);transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.product-art:hover .product-illustration{transform:translateY(-5px) scale(1.035)}
+.detail-visual .product-illustration{width:min(76%,390px);height:auto;max-height:390px}
+.cart-art .product-illustration{width:88%;height:88%;filter:drop-shadow(0 4px 5px #3e34251c)}
+.product-art:focus-visible .product-illustration{transform:scale(1.025)}
+@media(max-width:650px){.product-illustration{width:82%;height:80%}.detail-visual .product-illustration{width:min(72%,280px);max-height:260px}}
