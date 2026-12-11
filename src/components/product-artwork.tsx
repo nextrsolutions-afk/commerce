@@ -1,0 +1,23 @@
+"use client";
+
+import type { Product } from "../data/products";
+
+export default function ProductArtwork({ product, className = "" }: { product: Product; className?: string }) {
+  const common = { className: "product-illustration " + className, viewBox: "0 0 320 260", fill: "none", xmlns: "http://www.w3.org/2000/svg", "aria-hidden": true as const, focusable: false as const };
+  switch (product.id) {
+    case "sample-01":
+      return <svg {...common}><ellipse cx="160" cy="220" rx="82" ry="13" fill="#6E617B" opacity=".14"/><path d="M91 151V112C91 64 122 31 160 31C198 31 229 64 229 112V151" stroke="#35333A" strokeWidth="18" strokeLinecap="round"/><path d="M100 125C100 84 125 55 160 55C195 55 220 84 220 125" stroke="#AFA2C0" strokeWidth="5" strokeLinecap="round"/><rect x="70" y="119" width="52" height="91" rx="23" fill="#4B4655"/><rect x="78" y="128" width="36" height="74" rx="17" fill="#B8A9C8"/><rect x="198" y="119" width="52" height="91" rx="23" fill="#4B4655"/><rect x="206" y="128" width="36" height="74" rx="17" fill="#B8A9C8"/><path d="M88 151H104M216 151H232" stroke="#F4EAF8" strokeWidth="3" strokeLinecap="round"/></svg>;
+    case "sample-02":
+      return <svg {...common}><ellipse cx="158" cy="225" rx="72" ry="11" fill="#8A6650" opacity=".16"/><path d="M154 201L171 91" stroke="#4A403A" strokeWidth="12" strokeLinecap="round"/><path d="M165 100L221 66" stroke="#4A403A" strokeWidth="11" strokeLinecap="round"/><path d="M184 43L246 76L220 121L159 89Z" fill="#D2A47E" stroke="#59473B" strokeWidth="5" strokeLinejoin="round"/><path d="M190 54L232 77" stroke="#F8E8D6" strokeWidth="5" strokeLinecap="round"/><path d="M108 203C108 188 131 178 158 178C185 178 208 188 208 203V214H108V203Z" fill="#5B514A"/><ellipse cx="158" cy="203" rx="50" ry="12" fill="#B58B6D"/><path d="M139 213H177" stroke="#EBD4BD" strokeWidth="4" strokeLinecap="round"/></svg>;
+    case "sample-03":
+      return <svg {...common}><ellipse cx="160" cy="220" rx="91" ry="12" fill="#566D5B" opacity=".15"/><path d="M64 188L118 79L253 79L202 188H64Z" fill="#59645D" stroke="#303A34" strokeWidth="5" strokeLinejoin="round"/><path d="M118 79L151 188" stroke="#AEB9AE" strokeWidth="5"/><path d="M151 188H202L253 79" stroke="#D4DED2" strokeWidth="4"/><path d="M92 195H225" stroke="#303A34" strokeWidth="8" strokeLinecap="round"/><path d="M130 93L211 93" stroke="#DDE5DC" strokeWidth="3" strokeLinecap="round"/></svg>;
+    case "sample-04":
+      return <svg {...common}><ellipse cx="160" cy="222" rx="83" ry="11" fill="#877653" opacity=".14"/><g transform="rotate(-8 150 135)"><rect x="72" y="55" width="139" height="166" rx="7" fill="#C9B58E" stroke="#74654E" strokeWidth="4"/><rect x="84" y="45" width="139" height="166" rx="7" fill="#F4E8CE" stroke="#A28D6D" strokeWidth="4"/><path d="M106 82H200M106 103H200M106 124H200M106 145H185M106 166H193" stroke="#C3B39A" strokeWidth="3" strokeLinecap="round"/><path d="M99 45V211" stroke="#D1BDA0" strokeWidth="4"/></g><path d="M227 83V191" stroke="#B58C70" strokeWidth="5" strokeLinecap="round"/><path d="M219 84L227 69L235 84" stroke="#B58C70" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+    case "sample-05":
+      return <svg {...common}><ellipse cx="160" cy="221" rx="88" ry="12" fill="#536A76" opacity=".15"/><path d="M80 106C80 91 92 79 107 79H213C228 79 240 91 240 106V193C240 208 228 220 213 220H107C92 220 80 208 80 193V106Z" fill="#6D8792" stroke="#3E5661" strokeWidth="5"/><path d="M112 81V65C112 48 126 34 143 34H177C194 34 208 48 208 65V81" stroke="#3E5661" strokeWidth="11" strokeLinecap="round"/><path d="M107 111H213V190H107V111Z" fill="#AFC0C2"/><path d="M160 112V190" stroke="#607984" strokeWidth="4"/><path d="M127 135H145M175 135H193" stroke="#E6EDE8" strokeWidth="4" strokeLinecap="round"/><path d="M94 102H226" stroke="#D9E1DE" strokeWidth="4"/></svg>;
+    case "sample-06":
+      return <svg {...common}><ellipse cx="160" cy="222" rx="77" ry="12" fill="#805E5C" opacity=".15"/><path d="M93 184C93 170 104 159 118 159H202C216 159 227 170 227 184V199H93V184Z" fill="#4C4749" stroke="#302D30" strokeWidth="5"/><path d="M150 159V123C150 105 165 90 183 90H196" stroke="#4C4749" strokeWidth="17" strokeLinecap="round"/><circle cx="204" cy="89" r="30" fill="#B98D8C" stroke="#4A4143" strokeWidth="6"/><circle cx="204" cy="89" r="16" stroke="#F3DCDD" strokeWidth="4"/><circle cx="204" cy="89" r="5" fill="#F3DCDD"/><path d="M117 200H204" stroke="#BEB0AA" strokeWidth="4" strokeLinecap="round"/></svg>;
+    default:
+      return <svg {...common}><rect x="70" y="60" width="180" height="140" rx="18" fill="#D7C9B9" stroke="#6B6258" strokeWidth="5"/><path d="M95 95H225M95 120H210M95 145H220" stroke="#958777" strokeWidth="5" strokeLinecap="round"/></svg>;
+  }
+}
