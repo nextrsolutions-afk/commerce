@@ -13,3 +13,9 @@ test("sample catalogue has unique stable IDs and slugs",()=>{assert.equal(new Se
 test("every sample product uses a declared category and positive price",()=>{for(const product of products){assert.ok(categories.includes(product.category));assert.ok(product.price>0);}});
 
 test("cart quantity is normalized to a safe integer between 1 and 99",()=>{assert.equal(normalizeCartQuantity(4.8),4);assert.equal(normalizeCartQuantity(0),1);assert.equal(normalizeCartQuantity(150),99);assert.equal(normalizeCartQuantity(Number.NaN),1);});
+
+test("price range filters include correct boundary values",()=>{
+ assert.deepEqual(filterProducts(products,"","All","featured","under-25").map((p)=>p.price),[18,22]);
+ assert.deepEqual(filterProducts(products,"","All","featured","25-50").map((p)=>p.price),[42,34,26]);
+ assert.deepEqual(filterProducts(products,"","All","featured","50-plus").map((p)=>p.price),[68]);
+});
