@@ -22,11 +22,12 @@ export function useDemoCart() {
   catch { /* Storage may be unavailable; in-memory cart still works. */ }
  },[cart,hydrated]);
 
- function add(product:Product) {
+ function add(product:Product,quantity=1) {
+  const amount=normalizeCartQuantity(quantity);
   setCart((current)=>{
    const found=current.find((line)=>line.product.id===product.id);
-   if(found) return current.map((line)=>line.product.id===product.id?{...line,quantity:Math.min(99,line.quantity+1)}:line);
-   return [...current,{product,quantity:1}];
+   if(found) return current.map((line)=>line.product.id===product.id?{...line,quantity:Math.min(99,line.quantity+amount)}:line);
+   return [...current,{product,quantity:amount}];
   });
  }
 
