@@ -1,16 +1,16 @@
 "use client";
-import { useMemo,useState } from "react";
+import { useEffect,useMemo,useState } from "react";
 import { categories,products,type Product } from "../data/products";
-import { calculateDemoSubtotal,filterProducts,type SortMode } from "../lib/catalog";
-type Line={product:Product;quantity:number};
+import { filterProducts,type SortMode } from "../lib/catalog";
+import { useDemoCart } from "./use-demo-cart";
 function CatFace(){return <span className="cat-face" aria-hidden="true"><i>⌃　⌃</i><b>•　•</b><small>⌣</small></span>;}
 export default function Storefront(){
  const [query,setQuery]=useState(""),[category,setCategory]=useState("All"),[sort,setSort]=useState<SortMode>("featured");
- const [cart,setCart]=useState<Line[]>([]),[cartOpen,setCartOpen]=useState(false),[guideOpen,setGuideOpen]=useState(false),[reviewOpen,setReviewOpen]=useState(false);
+ const [cartOpen,setCartOpen]=useState(false),[guideOpen,setGuideOpen]=useState(false),[reviewOpen,setReviewOpen]=useState(false);
+ const {cart,count,subtotal,add:addToBag,adjust}=useDemoCart();
  const shown=useMemo(()=>filterProducts(products,query,category,sort),[query,category,sort]);
- const count=cart.reduce((n,x)=>n+x.quantity,0),subtotal=calculateDemoSubtotal(cart);
- function add(product:Product){setCart((old)=>{const found=old.find((x)=>x.product.id===product.id);return found?old.map((x)=>x.product.id===product.id?{...x,quantity:x.quantity+1}:x):[...old,{product,quantity:1}];});setCartOpen(true);}
- function adjust(id:string,delta:number){setCart((old)=>old.map((x)=>x.product.id===id?{...x,quantity:x.quantity+delta}:x).filter((x)=>x.quantity>0));}
+ useEffect(()=>{if(new URLSearchParams(window.location.search).get("bag")==="open")setCartOpen(true);},[]);
+ function add(product:Product){addToBag(product);setCartOpen(true);}
  return <main className="shell">
   <div className="preview-strip">DEVELOPMENT PREVIEW <span>·</span> SAMPLE PRODUCTS AND PRICES — CHECKOUT IS NOT LIVE</div>
   <header className="header"><a className="brand" href="#">NEXTR<span>.</span></a><nav aria-label="Main navigation">{["All","Tech","Desk","Travel"].map((x)=><button key={x} className={category===x?"active":""} onClick={()=>setCategory(x)}>{x==="All"?"Discover":x==="Desk"?"Workspace":x}</button>)}</nav><div className="header-tools"><button className="search-icon" aria-label="Focus search" onClick={()=>document.getElementById("search")?.focus()}>⌕</button><button className="bag-button" onClick={()=>setCartOpen(true)}>Bag <b>{count}</b></button></div></header>
@@ -21,7 +21,7 @@ export default function Storefront(){
   <section className="collection" id="collection"><div className="section-heading"><div><p className="eyebrow">THE COLLECTION</p><h2>Find your <em>everyday.</em></h2></div><p>A small preview of what’s to come.<br/>More thoughtful finds, in one place.</p></div>
    <div className="toolbar"><div className="pills" aria-label="Filter by category">{categories.map((x)=><button key={x} className={category===x?"pill selected":"pill"} onClick={()=>setCategory(x)}>{x}</button>)}</div><div className="filters"><label className="search"><span>⌕</span><input id="search" value={query} onChange={(e)=>setQuery(e.target.value)} placeholder="Search the collection" aria-label="Search products"/></label><label><span className="sr-only">Sort products</span><select value={sort} onChange={(e)=>setSort(e.target.value as SortMode)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label></div></div>
    <div className="results"><span>{shown.length} sample {shown.length===1?"item":"items"}</span><span>DEMO CATALOGUE · NOT FOR PURCHASE</span></div>
-   {shown.length?<div className="grid">{shown.map((p)=><article className="product" key={p.id}><button className={"product-art art-"+p.tone} onClick={()=>add(p)} aria-label={"Add "+p.name+" to demo bag"}><span className="art-shape">{p.visual}</span><small className="quick">Add to demo bag ＋</small></button><div className="product-meta"><span>{p.category}</span><span>★ {p.rating.toFixed(1)}</span></div><h3>{p.name}</h3><p>{p.description}</p><div className="product-bottom"><b>{"Demo $" + p.price.toFixed(2)}</b><button onClick={()=>add(p)} aria-label={"Add "+p.name+" to bag"}>＋</button></div></article>)}</div>:<div className="empty"><h3>No matches just yet.</h3><p>Try another search or clear the selected category.</p><button onClick={()=>{setQuery("");setCategory("All");}}>Clear filters ↗</button></div>}
+   {shown.length?<div className="grid">{shown.map((p)=><article className="product" key={p.id}><a className={"product-art art-"+p.tone} href={"/products/"+p.slug} aria-label={"View "+p.name+" details"}><span className="art-shape">{p.visual}</span><small className="quick">View details ↗</small></a><div className="product-meta"><span>{p.category}</span><span>★ {p.rating.toFixed(1)}</span></div><h3><a href={"/products/"+p.slug}>{p.name}</a></h3><p>{p.description}</p><div className="product-bottom"><b>{"Demo $" + p.price.toFixed(2)}</b><button onClick={()=>add(p)} aria-label={"Add "+p.name+" to bag"}>＋</button></div></article>)}</div>:<div className="empty"><h3>No matches just yet.</h3><p>Try another search or clear the selected category.</p><button onClick={()=>{setQuery("");setCategory("All");}}>Clear filters ↗</button></div>}
   </section>
   <section className="guide-banner"><div className="guide-avatar"><CatFace/></div><div><p className="eyebrow">MEET YOUR LITTLE GUIDE</p><h2>A helpful paw, <em>along the way.</em></h2><p>Our cat guide is being built to make discovering the store a little easier. It’s optional, always.</p></div><button className="light-button" onClick={()=>setGuideOpen(true)}>Meet the guide ↗</button></section>
   <footer className="footer"><a className="brand" href="#">NEXTR<span>.</span></a><p>Thoughtful finds for everyday life.</p><small>© 2026 NEXTR Commerce · Development preview</small></footer>
