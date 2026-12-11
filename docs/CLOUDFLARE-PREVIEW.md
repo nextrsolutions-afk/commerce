@@ -1,15 +1,15 @@
 # Cloudflare Preview Deployment
 
-The CI workflow now has a separate Cloudflare preview job after quality checks. On pushes to `main`, it deploys a Worker Preview named `commerce-main` only when both Cloudflare repository secrets are present. Otherwise the job records a clear skip message. The workflow does not currently expose a manual dispatch trigger for deployment.
+Cloudflare Workers Builds is connected directly to `nextrsolutions-afk/commerce`, branch `main`, and deploys the `commerce` Worker after each main-branch push. GitHub Actions runs the repository quality checks separately. Cloudflare Previews are enabled for non-main branches.
 
 ## One-time account setup
 
-An authorized Cloudflare account operator must configure these GitHub Actions repository secrets:
+The connected Cloudflare Git integration and Workers Build token are already configured for this Worker. Do not add a second GitHub Actions deployment token unless the deployment architecture is intentionally changed.
 
 - `CLOUDFLARE_API_TOKEN`: a Cloudflare API token authorized to deploy Workers for the target account. Keep it private; never commit it or paste it into chat.
 - `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID that owns the Worker.
 
-In GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add each value.
+
 
 ## Run the preview
 
@@ -33,4 +33,4 @@ The current storefront is a development preview with sample catalogue data and a
 
 ## Verification
 
-A successful GitHub CI run proves the source checks and build passed. A successful Cloudflare preview step must additionally return a preview URL before the preview can be called deployed. A preview deployment is not a production launch.
+A successful GitHub CI run proves the source checks and build passed. A successful Cloudflare Workers Builds run and deployment record are required to confirm deployment. The current Worker is a development storefront preview, not a production commerce launch.
